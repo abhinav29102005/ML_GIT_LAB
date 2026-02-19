@@ -33,15 +33,15 @@ def feature_engineering(data):
     return X_scaled,y
 
 def train_model(X, y):
-    from sklearn.ensemble import RandomForestRegressor
+    from sklearn.ensemble import GradientBoostingRegressor
     from sklearn.metrics import mean_squared_error, r2_score
     from sklearn.model_selection import train_test_split, cross_val_score
     import numpy as np
 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
-    # Version 2: Random Forest Regressor
-    model = RandomForestRegressor(n_estimators=100, random_state=42)
+    # Version 3: Gradient Boosting Regressor
+    model = GradientBoostingRegressor(n_estimators=100, random_state=42)
     model.fit(X_train, y_train)
     
     y_pred = model.predict(X_test)
@@ -49,7 +49,7 @@ def train_model(X, y):
     # Cross Validation
     cv_scores = cross_val_score(model, X, y, cv=5)
     
-    print("Model Performance (Version 2 - Random Forest):")
+    print("Model Performance (Version 3 - Gradient Boosting):")
     print(f"Mean Squared Error: {mean_squared_error(y_test, y_pred)}")
     print(f"R2 Score: {r2_score(y_test, y_pred)}")
     print(f"Cross-Validation R2 Scores: {cv_scores}")
